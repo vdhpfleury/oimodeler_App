@@ -1118,7 +1118,7 @@ def _render_emcee(oim, registry, data, model_to_use: str) -> None:
 
     # ── Data vs model ────────────────────────────────────────────────
     with tab_vis:
-        st.caption(f"Data type(s) used for this fit: {', '.join(plot_dtypes)}.")
+        st.caption(f"Data type(s) used for this fit: {', '.join(er.get('dtypes'))}.")
         col_p, col_g = st.columns([1, 2])
         with col_p:
             with st.expander("Axis controls", expanded=False):
@@ -1157,7 +1157,7 @@ def _render_emcee(oim, registry, data, model_to_use: str) -> None:
                     id(er['best_emcee_model']),
                     tuple(sorted(st.session_state.get('selected_files', []))),
                     repr(st.session_state.get('applied_filters', [])),
-                    tuple(plot_dtypes),
+                    tuple(er.get('dtypes')),
                 )
                 sim_plot = memoize(
                     "emcee_data_vs_model_sim", sim_sig,
