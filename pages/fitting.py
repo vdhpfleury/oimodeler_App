@@ -1111,11 +1111,8 @@ def _render_emcee(oim, registry, data, model_to_use: str) -> None:
     # fit" was set to, so e.g. a VISAMP-only fit still only ever showed
     # VIS²/T3PHI, neither of which was part of the fit.
     plot_dtypes = er.get('dtypes') or ['VIS2DATA', 'T3PHI']
-    st.markdown(plot_dtypes)
     if 'FLUXDATA' in plot_dtypes : 
-        plot_dtypes.remove('FLUXDATA')
-    st.markdown(plot_dtypes)
-    
+        plot_dtypes.remove('FLUXDATA')    
     tabs = st.tabs(["Data vs model", "Model image", "FLUXDATA / components", "Walkers", "Corner plot"])
     tab_vis, tab_img, tab_flux, tab_walk, tab_corner = tabs
 
